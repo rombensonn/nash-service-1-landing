@@ -333,10 +333,10 @@ export default function HomePage() {
   return (
     <>
       <JsonLd />
-      <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/98">
+      <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl">
         <div className="container-page relative flex min-h-[72px] items-center justify-between gap-5">
           <Link href="/" className="focus-ring flex min-w-0 items-center gap-3 rounded-md" aria-label="Наш Сервис № 1">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-slate-950 text-sm font-extrabold text-amber-300">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-slate-950 text-sm font-extrabold text-amber-300 shadow-[0_12px_28px_rgba(16,24,39,0.18)]">
               №1
             </span>
             <span className="min-w-0 leading-tight">
@@ -345,7 +345,7 @@ export default function HomePage() {
             </span>
           </Link>
 
-          <nav className="hidden items-center gap-6 text-sm font-bold text-slate-700 min-[1360px]:flex" aria-label="Навигация">
+          <nav className="hidden items-center gap-5 rounded-md border border-slate-200 bg-white/80 px-3 py-2 text-sm font-bold text-slate-700 shadow-[0_10px_24px_rgba(16,24,39,0.05)] min-[1360px]:flex" aria-label="Навигация">
             {[
               ["Услуги", "#services"],
               ["Шиномонтаж", "#tires"],
@@ -354,7 +354,7 @@ export default function HomePage() {
               ["Отзывы", "#reviews"],
               ["Как добраться", "#contacts"]
             ].map(([label, href]) => (
-              <Link key={href} href={href} className="focus-ring rounded-md hover:text-slate-950">
+              <Link key={href} href={href} className="focus-ring rounded-md px-1 py-1 transition-colors hover:text-slate-950">
                 {label}
               </Link>
             ))}
@@ -403,12 +403,12 @@ export default function HomePage() {
             fill
             priority
             sizes="100vw"
-            className="absolute inset-0 -z-20 object-cover opacity-34"
+            className="absolute inset-0 -z-20 object-cover opacity-46"
           />
-          <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(15,23,42,0.96),rgba(15,23,42,0.84),rgba(15,23,42,0.64))]" />
+          <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(16,24,39,0.98),rgba(16,24,39,0.86),rgba(16,24,39,0.56))]" />
 
-          <div className="container-page grid min-h-[calc(100dvh-72px)] items-center gap-8 py-9 min-[1240px]:grid-cols-[minmax(0,1.08fr)_minmax(420px,0.92fr)] min-[1240px]:gap-12 min-[1240px]:py-16 xl:gap-16">
-            <MotionDiv className="max-w-4xl" y={14}>
+          <div className="container-page grid min-h-[calc(100dvh-72px)] items-center gap-8 py-9 min-[1240px]:grid-cols-[minmax(0,1.08fr)_minmax(420px,0.92fr)] min-[1240px]:gap-12 min-[1240px]:py-14 xl:gap-16">
+            <MotionDiv className="hero-copy" y={14}>
               <span className="eyebrow">
                 <ShieldCheck className="h-4 w-4" aria-hidden="true" />
                 Наш Сервис № 1 • Набережная ул., 29к1
@@ -423,7 +423,7 @@ export default function HomePage() {
 
               <div className="mt-5 flex flex-wrap gap-2 sm:mt-6">
                 {heroBadges.map((badge, index) => (
-                  <span key={badge} className={`badge-light ${index >= 4 ? "hidden sm:inline-flex" : ""}`}>
+                  <span key={badge} className={`badge-light ${index >= 4 ? "badge-light-mobile-hidden" : ""}`}>
                     <Star className="h-4 w-4 text-amber-300" aria-hidden="true" />
                     {badge}
                   </span>
@@ -431,43 +431,43 @@ export default function HomePage() {
               </div>
 
               <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:flex sm:flex-wrap">
-                <Link href="#tire-form" className="button-primary">
+                <Link href="#tire-form" className="button-primary min-w-0 px-3">
                   <span className="sm:hidden">Шиномонтаж</span>
                   <span className="hidden sm:inline">Записаться на шиномонтаж</span>
                   <ArrowRight className="hidden h-5 w-5 sm:block" aria-hidden="true" />
                 </Link>
-                <Link href="#service-form" className="button-secondary">
+                <Link href="#service-form" className="button-secondary min-w-0 px-3">
                   <span className="sm:hidden">Автосервис</span>
                   <span className="hidden sm:inline">Записаться в автосервис</span>
                 </Link>
-                <a href={business.phoneHref} data-analytics-goal="click_phone_header" className="button-secondary">
+                <a href={business.phoneHref} data-analytics-goal="click_phone_header" className="button-secondary min-w-0 px-3">
                   <Phone className="h-5 w-5" aria-hidden="true" />
                   <span className="sm:hidden">Позвонить</span>
                   <span className="hidden sm:inline">Позвонить в сервис</span>
                 </a>
-                <a href={business.whatsappService} data-analytics-goal="click_whatsapp" target="_blank" rel="noopener noreferrer" className="button-secondary">
+                <a href={business.whatsappService} data-analytics-goal="click_whatsapp" target="_blank" rel="noopener noreferrer" className="button-secondary min-w-0 px-3">
                   <MessageCircle className="h-5 w-5" aria-hidden="true" />
                   WhatsApp
                 </a>
               </div>
 
               <div className="mt-8 grid gap-3 text-sm font-semibold text-slate-100 sm:grid-cols-3">
-                <div className="flex items-center gap-2">
+                <div className="dark-panel flex items-center gap-2 p-3">
                   <MapPin className="h-5 w-5 text-amber-300" aria-hidden="true" />
                   Набережная ул., 29, корп. 1
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="dark-panel flex items-center gap-2 p-3">
                   <CalendarClock className="h-5 w-5 text-amber-300" aria-hidden="true" />
                   Запись на конкретное время
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="dark-panel flex items-center gap-2 p-3">
                   <CreditCard className="h-5 w-5 text-amber-300" aria-hidden="true" />
                   Наличные, карта, перевод, онлайн
                 </div>
               </div>
             </MotionDiv>
 
-            <MotionDiv delay={0.08} y={14}>
+            <MotionDiv className="min-[1240px]:self-center" delay={0.08} y={14}>
               <LeadForm
                 variant="hero"
                 title="Короткая заявка на запись"
@@ -478,9 +478,9 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="services" className="section-tight bg-white">
+        <section id="services" className="section-tight bg-[linear-gradient(180deg,#f6f8fb,#ffffff)]">
           <div className="container-page">
-            <div className="max-w-4xl">
+            <div className="section-intro">
               <p className="section-kicker">Быстрый выбор</p>
               <h2 className="mt-3 text-balance text-3xl font-extrabold text-slate-950 sm:text-4xl">
                 Не нужно гадать, куда ехать: выберите, что сейчас важнее
@@ -495,7 +495,9 @@ export default function HomePage() {
                 const Icon = index === 0 ? Gauge : Wrench;
                 return (
                   <MotionArticle key={choice.title} className="service-card p-5 sm:p-6" delay={index * 0.05}>
-                    <Icon className="h-7 w-7 text-amber-500" aria-hidden="true" />
+                    <span className="icon-tile">
+                      <Icon className={`h-6 w-6 ${index === 0 ? "text-amber-600" : "text-blue-700"}`} aria-hidden="true" />
+                    </span>
                     <div className="mt-4 flex flex-wrap items-center gap-3">
                       <h3 className="text-2xl font-extrabold text-slate-950">{choice.title}</h3>
                       {choice.popular ? <PopularBadge /> : null}
@@ -514,7 +516,7 @@ export default function HomePage() {
 
         <section className="section bg-slate-50">
           <div className="container-page">
-            <div className="max-w-4xl">
+            <div className="section-intro">
               <p className="section-kicker">Что можно сделать у нас</p>
               <h2 className="mt-3 text-balance text-3xl font-extrabold text-slate-950 sm:text-4xl">
                 Шиномонтаж и автосервис в Долгопрудном в одном месте
@@ -584,9 +586,9 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="section-tight bg-slate-100">
+        <section className="section-tight bg-[linear-gradient(180deg,#eef3f8,#f6f8fb)]">
           <div className="container-page">
-            <div className="max-w-4xl">
+            <div className="section-intro">
               <p className="section-kicker">Сценарии клиентов</p>
               <h2 className="mt-3 text-balance text-3xl font-extrabold text-slate-950 sm:text-4xl">
                 С чем чаще всего приезжают
@@ -597,8 +599,9 @@ export default function HomePage() {
                 <MotionArticle key={title} className="service-card p-5" delay={index * 0.025}>
                   <h3 className="text-lg font-extrabold text-slate-950">{title}</h3>
                   <p className="mt-3 leading-7 text-slate-700">{text}</p>
-                  <Link href={href} className="mt-4 inline-flex min-h-11 items-center font-extrabold text-blue-700 underline underline-offset-4">
+                  <Link href={href} className="mt-4 inline-flex min-h-11 items-center gap-2 font-extrabold text-blue-700 underline underline-offset-4">
                     {cta}
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                 </MotionArticle>
               ))}
@@ -620,7 +623,7 @@ export default function HomePage() {
                 Сезонная переобувка, балансировка колёс, ремонт проколов, хранение шин и работы с дисками — в одном месте.
                 Если нужен шиномонтаж на Набережной улице, можно заранее выбрать время и спокойно спланировать день.
               </p>
-              <div className="mt-6 rounded-lg border border-amber-200 bg-amber-50 p-5">
+              <div className="info-panel mt-6 p-5">
                 <p className="font-extrabold text-slate-950">В сезон лучше выбрать время заранее</p>
                 <p className="mt-2 leading-7 text-slate-700">
                   Оставьте заявку или позвоните — администратор подберёт окно и подтвердит запись. Это помогает не стоять в ожидании и не переносить свои дела из-за переобувки.
@@ -647,13 +650,13 @@ export default function HomePage() {
                 ))}
               </div>
               <div className="mt-6 grid gap-3 sm:grid-cols-2">
-                <div className="rounded-lg border border-slate-200 bg-white p-4">
+                <div className="service-card p-4 shadow-none">
                   <p className="font-extrabold text-slate-950">Хранение шин без лишнего места дома</p>
                   <p className="mt-2 leading-7 text-slate-700">
                     Можно уточнить сезонное хранение покрышек или колёс в сборе.
                   </p>
                 </div>
-                <div className="rounded-lg border border-slate-200 bg-white p-4">
+                <div className="service-card p-4 shadow-none">
                   <p className="font-extrabold text-slate-950">Диски: ремонт, правка, покраска</p>
                   <p className="mt-2 leading-7 text-slate-700">
                     По состоянию диска подскажем ремонт, правку, порошковую покраску или алмазную проточку.
@@ -673,7 +676,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="autoservice" className="section bg-slate-950 text-white">
+        <section id="autoservice" className="section bg-[linear-gradient(135deg,#101827,#172033_58%,#0f172a)] text-white">
           <div className="container-page grid gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-start xl:gap-14">
             <div>
               <p className="text-sm font-extrabold uppercase text-amber-300">Автосервис Набережная 29</p>
@@ -686,13 +689,13 @@ export default function HomePage() {
               </p>
               <div className="mt-8 grid gap-3 sm:grid-cols-2">
                 {autoCards.map(([title, text]) => (
-                  <div key={title} className="rounded-lg border border-white/12 bg-white/8 p-4">
+                  <div key={title} className="dark-panel p-4">
                     <p className="font-bold text-white">{title}</p>
                     <p className="mt-2 text-sm leading-6 text-slate-300">{text}</p>
                   </div>
                 ))}
               </div>
-              <div className="mt-6 rounded-lg border border-amber-300/35 bg-amber-300/12 p-5">
+              <div className="mt-6 rounded-lg border border-amber-300/35 bg-amber-300/12 p-5 shadow-[0_20px_50px_rgba(0,0,0,0.18)]">
                 <p className="font-extrabold text-amber-50">Сначала осмотр и согласование, потом работы</p>
                 <p className="mt-2 leading-7 text-amber-50">
                   Мастер проверяет автомобиль, объясняет, что обнаружено, и согласует стоимость до начала ремонта.
@@ -711,7 +714,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="prices" className="section bg-white">
+        <section id="prices" className="section bg-[linear-gradient(180deg,#ffffff,#f6f8fb)]">
           <div className="container-page">
             <div className="grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-start xl:gap-12">
               <div>
@@ -745,9 +748,9 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="section-tight bg-slate-100">
+        <section className="section-tight bg-slate-50">
           <div className="container-page">
-            <div className="max-w-4xl">
+            <div className="section-intro">
               <p className="section-kicker">Почему выбирают нас</p>
               <h2 className="mt-3 text-balance text-3xl font-extrabold text-slate-950 sm:text-4xl">
                 Почему автовладельцы возвращаются в Наш Сервис № 1
@@ -756,7 +759,9 @@ export default function HomePage() {
             <div className="mt-8 auto-grid-4">
               {whyUs.map(([title, text], index) => (
                 <MotionDiv key={title} className="service-card p-4" delay={index * 0.025} hover>
-                  <Sparkles className="h-5 w-5 text-amber-500" aria-hidden="true" />
+                  <span className="icon-tile min-h-10 min-w-10">
+                    <Sparkles className="h-5 w-5 text-amber-600" aria-hidden="true" />
+                  </span>
                   <p className="mt-3 font-bold leading-6 text-slate-900">{title}</p>
                   <p className="mt-2 text-sm leading-6 text-slate-600">{text}</p>
                 </MotionDiv>
@@ -773,8 +778,8 @@ export default function HomePage() {
                 <h2 className="mt-3 text-balance text-3xl font-extrabold text-slate-950 sm:text-4xl">
                   Что отмечают клиенты в отзывах
                 </h2>
-                <div className="mt-6 rounded-lg border border-amber-200 bg-amber-50 p-5">
-                  <p className="text-3xl font-extrabold text-slate-950">{business.rating}</p>
+                <div className="info-panel mt-6 p-5">
+                  <p className="text-4xl font-extrabold tabular-nums text-slate-950">{business.rating}</p>
                   <p className="mt-1 font-bold text-slate-800">
                     Рейтинг 5.0, 158 оценок и 109 отзывов на Яндекс Картах
                   </p>
@@ -812,7 +817,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="section-tight bg-slate-950 text-white">
+        <section className="section-tight bg-[linear-gradient(135deg,#101827,#172033_58%,#0f172a)] text-white">
           <div className="container-page">
             <p className="text-sm font-extrabold uppercase text-amber-300">Как проходит запись</p>
             <h2 className="mt-3 text-balance text-3xl font-extrabold sm:text-4xl">
@@ -820,7 +825,7 @@ export default function HomePage() {
             </h2>
             <div className="mt-8 auto-grid-3">
               {bookingSteps.map(([title, text], index) => (
-                <MotionDiv key={title} className="rounded-lg border border-white/12 bg-white/8 p-5" delay={index * 0.035} hover>
+                <MotionDiv key={title} className="dark-panel p-5" delay={index * 0.035} hover>
                   <p className="text-sm font-extrabold text-amber-300">Шаг {index + 1}</p>
                   <h3 className="mt-3 font-extrabold leading-7 text-white">{title}</h3>
                   <p className="mt-2 text-sm leading-6 text-slate-300">{text}</p>
@@ -847,7 +852,7 @@ export default function HomePage() {
 
         <section className="section-tight bg-white">
           <div className="container-page">
-            <div className="max-w-4xl">
+            <div className="section-intro">
               <p className="section-kicker">Марки автомобилей</p>
               <h2 className="mt-3 text-balance text-3xl font-extrabold text-slate-950 sm:text-4xl">
                 Работаем с популярными марками легковых авто
@@ -868,7 +873,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="faq" className="section bg-slate-100">
+        <section id="faq" className="section bg-[linear-gradient(180deg,#eef3f8,#f6f8fb)]">
           <div className="container-page grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] xl:gap-12">
             <div>
               <p className="section-kicker">FAQ</p>
@@ -897,7 +902,7 @@ export default function HomePage() {
                   Перед приездом лучше записаться.
                 </p>
                 <div className="mt-6 grid gap-4">
-                  <div className="flex gap-3">
+                  <div className="flex gap-3 rounded-lg border border-slate-200 bg-slate-50 p-4">
                     <Phone className="mt-1 h-5 w-5 text-amber-500" aria-hidden="true" />
                     <div>
                       <p className="font-extrabold text-slate-950">Телефон</p>
@@ -906,14 +911,14 @@ export default function HomePage() {
                       </a>
                     </div>
                   </div>
-                  <div className="flex gap-3">
+                  <div className="flex gap-3 rounded-lg border border-slate-200 bg-slate-50 p-4">
                     <MapPin className="mt-1 h-5 w-5 text-amber-500" aria-hidden="true" />
                     <div>
                       <p className="font-extrabold text-slate-950">Адрес</p>
                       <p className="text-slate-700">{business.address}</p>
                     </div>
                   </div>
-                  <div className="flex gap-3">
+                  <div className="flex gap-3 rounded-lg border border-slate-200 bg-slate-50 p-4">
                     <Clock className="mt-1 h-5 w-5 text-amber-500" aria-hidden="true" />
                     <div>
                       <p className="font-extrabold text-slate-950">График</p>
@@ -956,7 +961,7 @@ export default function HomePage() {
                 </div>
               </div>
 
-              <div className="flex min-h-[530px] flex-col overflow-hidden rounded-lg border border-slate-200 bg-slate-100">
+              <div className="flex min-h-[530px] flex-col overflow-hidden rounded-lg border border-slate-200 bg-slate-100 shadow-[0_18px_50px_rgba(16,24,39,0.08)]">
                 <LazyYandexMap
                   title="Карта: Наш Сервис № 1, Долгопрудный, Набережная ул., 29, корп. 1"
                   src={yandexMapSrc}
@@ -970,7 +975,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="final" className="section bg-slate-950 text-white">
+        <section id="final" className="section bg-[linear-gradient(135deg,#101827,#172033_58%,#0f172a)] text-white">
           <div className="container-page grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-start xl:gap-14">
             <div>
               <p className="text-sm font-extrabold uppercase text-amber-300">Запись</p>
@@ -1001,7 +1006,7 @@ export default function HomePage() {
         </section>
       </main>
 
-      <footer className="bg-slate-950 pb-8 text-slate-300">
+      <footer className="bg-[#0c1220] pb-8 text-slate-300">
         <div className="container-page border-t border-white/12 pt-8">
           <div className="auto-grid-3">
             <div>
@@ -1036,7 +1041,7 @@ export default function HomePage() {
         </div>
       </footer>
 
-      <div className="fixed inset-x-0 bottom-0 z-[800] w-full overflow-hidden border-t border-slate-200 bg-white p-3 shadow-[0_-12px_30px_rgba(15,23,42,0.16)] md:hidden">
+      <div className="mobile-action-bar fixed inset-x-0 bottom-0 z-[800] w-full overflow-hidden border-t border-slate-200 p-3 shadow-[0_-12px_30px_rgba(15,23,42,0.16)] md:hidden">
         <div className="grid grid-cols-3 gap-2">
           <a
             href={business.phoneHref}

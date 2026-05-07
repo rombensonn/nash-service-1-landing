@@ -21,7 +21,7 @@ export function MotionDiv({ delay = 0, hover = false, y = 18, ...props }: HTMLMo
 
   return (
     <motion.div
-      initial={reduceMotion ? false : { opacity: 0, y }}
+      initial={reduceMotion ? false : { y }}
       whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={transition(delay)}
@@ -37,7 +37,7 @@ export function MotionArticle({ delay = 0, hover = true, y = 18, ...props }: HTM
 
   return (
     <motion.article
-      initial={reduceMotion ? false : { opacity: 0, y }}
+      initial={reduceMotion ? false : { y }}
       whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.18 }}
       transition={transition(delay)}

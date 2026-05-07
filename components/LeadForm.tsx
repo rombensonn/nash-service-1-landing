@@ -131,6 +131,7 @@ export function LeadForm({
   const serviceSubtype = selectedOption[0];
 
   const sourceSection = variant;
+  const isStaticPreview = process.env.NEXT_PUBLIC_STATIC_EXPORT === "1";
   const disabled = status === "loading";
   const displayedSubtitle = subtitle ?? defaultSubtitles[variant];
 
@@ -195,6 +196,14 @@ export function LeadForm({
 
     if (!privacy) {
       setFieldErrors({ privacyAccepted: ["Подтвердите ознакомление с Политикой обработки персональных данных"] });
+      return;
+    }
+
+    if (isStaticPreview) {
+      setStatus("error");
+      setMessage(
+        "Это публичная GitHub Pages-версия для просмотра сайта. Отправка заявок работает в серверной версии; для записи позвоните по номеру +7 (977) 117-38-85."
+      );
       return;
     }
 
@@ -267,7 +276,7 @@ export function LeadForm({
     <form
       ref={formRef}
       id={formId}
-      className={`surface ${compact ? "p-4 sm:p-5" : "p-5 sm:p-6"} space-y-4`}
+      className={`form-shell ${compact ? "p-4 pt-6 sm:p-5 sm:pt-7" : "p-5 pt-7 sm:p-6 sm:pt-8"} space-y-4`}
       onFocusCapture={activateCaptcha}
       onPointerDown={activateCaptcha}
       onSubmit={submit}
@@ -280,8 +289,8 @@ export function LeadForm({
 
       {title || displayedSubtitle ? (
         <div>
-          {title ? <p className="text-lg font-extrabold text-slate-950">{title}</p> : null}
-          {displayedSubtitle ? <p className="mt-1 text-sm leading-6 text-slate-600">{displayedSubtitle}</p> : null}
+          {title ? <p className="text-xl font-extrabold leading-7 text-slate-950">{title}</p> : null}
+          {displayedSubtitle ? <p className="mt-2 text-sm leading-6 text-slate-600">{displayedSubtitle}</p> : null}
         </div>
       ) : null}
 
@@ -495,7 +504,7 @@ export function LeadForm({
 
       <SmartCaptcha siteKey={process.env.NEXT_PUBLIC_SMARTCAPTCHA_SITE_KEY} active={captchaActive} />
 
-      <fieldset className="space-y-3 border-t border-slate-200 pt-4">
+      <fieldset className="space-y-3 rounded-lg border border-slate-200 bg-slate-50/80 p-4">
         <legend className="sr-only">Согласия на обработку данных</legend>
         <label className="flex gap-3 text-sm leading-5 text-slate-700">
           <input
@@ -506,7 +515,7 @@ export function LeadForm({
               setConsent(event.target.checked);
               clearFieldError("consentPersonalData");
             }}
-            className="mt-1 h-5 w-5 shrink-0 accent-amber-500"
+            className="mt-0.5 h-5 w-5 shrink-0 accent-amber-500"
             required
             aria-invalid={Boolean(fieldErrors.consentPersonalData)}
             aria-describedby={fieldErrors.consentPersonalData ? consentErrorId : undefined}
@@ -530,7 +539,7 @@ export function LeadForm({
               setPrivacy(event.target.checked);
               clearFieldError("privacyAccepted");
             }}
-            className="mt-1 h-5 w-5 shrink-0 accent-amber-500"
+            className="mt-0.5 h-5 w-5 shrink-0 accent-amber-500"
             required
             aria-invalid={Boolean(fieldErrors.privacyAccepted)}
             aria-describedby={fieldErrors.privacyAccepted ? privacyErrorId : undefined}
@@ -551,7 +560,7 @@ export function LeadForm({
             name="marketingConsent"
             checked={marketing}
             onChange={(event) => setMarketing(event.target.checked)}
-            className="mt-1 h-5 w-5 shrink-0 accent-amber-500"
+            className="mt-0.5 h-5 w-5 shrink-0 accent-amber-500"
           />
           <span>{marketingText} Можно не отмечать — заявка всё равно отправится.</span>
         </label>
@@ -569,7 +578,7 @@ export function LeadForm({
         {status !== "loading" ? <ArrowRight className="h-5 w-5" aria-hidden="true" /> : null}
       </button>
 
-      <p id={submitHintId} className="form-helper">
+      <p id={submitHintId} className="form-helper rounded-md bg-slate-50 px-3 py-2">
         Заявка не бронирует время автоматически. Администратор свяжется с вами и подтвердит запись.
       </p>
 

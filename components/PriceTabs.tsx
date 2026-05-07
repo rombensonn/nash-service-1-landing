@@ -27,7 +27,7 @@ export function PriceTabs() {
       <div className="grid gap-5 xl:grid-cols-[repeat(2,minmax(0,1fr))]">
         {priceGroups.map((group) => (
           <section key={group.label} className="surface overflow-hidden">
-            <h3 className="border-b border-slate-200 bg-slate-950 px-5 py-4 text-base font-extrabold text-white">
+            <h3 className="border-b border-slate-200 bg-[linear-gradient(135deg,#101827,#1f2a3d)] px-5 py-4 text-base font-extrabold text-white">
               {group.label}
             </h3>
 
@@ -36,11 +36,11 @@ export function PriceTabs() {
                 <caption className="sr-only">Ориентировочные цены: {group.label}</caption>
                 <tbody>
                   {group.rows.map(([name, price]) => (
-                    <tr key={name} className="border-b border-slate-100 last:border-b-0">
-                      <th scope="row" className="px-5 py-4 text-base font-semibold text-slate-800">
+                    <tr key={name} className="border-b border-slate-100 transition-colors hover:bg-slate-50 last:border-b-0">
+                      <th scope="row" className="px-5 py-4 text-base font-semibold leading-6 text-slate-800">
                         {name}
                       </th>
-                      <td className="px-5 py-4 text-right text-lg font-extrabold tabular-nums text-slate-950">
+                      <td className="whitespace-nowrap px-5 py-4 text-right text-lg font-extrabold tabular-nums text-slate-950">
                         {price}
                       </td>
                     </tr>
@@ -61,7 +61,7 @@ export function PriceTabs() {
         ))}
       </div>
 
-      <div className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm font-medium leading-6 text-slate-800 sm:p-5">
+      <div className="info-panel p-4 text-sm font-medium leading-6 text-slate-800 sm:p-5">
         Цены указаны ориентировочно и не являются публичной офертой. Итоговая стоимость зависит от автомобиля,
         состояния узлов, сложности работ и согласуется до начала ремонта.
       </div>

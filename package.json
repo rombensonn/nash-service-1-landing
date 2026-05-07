@@ -10,6 +10,8 @@
     "lint": "eslint . --max-warnings=0",
     "test": "vitest run",
     "test:watch": "vitest",
+    "ux:system": "node scripts/ui-ux-pro-max.mjs summary",
+    "ux:check": "node scripts/ui-ux-pro-max.mjs check",
     "postinstall": "prisma generate",
     "prisma:generate": "prisma generate",
     "prisma:validate": "prisma validate",

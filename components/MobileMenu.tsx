@@ -37,7 +37,7 @@ export function MobileMenu() {
       <button
         ref={buttonRef}
         type="button"
-        className="focus-ring inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-900"
+        className="focus-ring inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-slate-200 bg-white/95 text-slate-900 shadow-[0_10px_24px_rgba(16,24,39,0.08)]"
         aria-label={open ? "Закрыть меню" : "Открыть меню"}
         aria-expanded={open}
         aria-controls={menuId}
@@ -47,13 +47,13 @@ export function MobileMenu() {
       </button>
 
       {open ? (
-        <div id={menuId} className="absolute right-0 top-[70px] z-50 w-[min(360px,calc(100vw-32px))] rounded-lg border border-slate-200 bg-white p-3 shadow-xl">
+        <div id={menuId} className="absolute right-0 top-[70px] z-50 w-[min(380px,calc(100vw-32px))] overflow-hidden rounded-lg border border-slate-200 bg-white p-2 shadow-[0_24px_70px_rgba(16,24,39,0.18)]">
           <nav aria-label="Мобильная навигация">
             {items.map(([label, href]) => (
               <Link
                 key={href}
                 href={href}
-                className="focus-ring block rounded-md px-3 py-3 font-semibold text-slate-800"
+                className="focus-ring block min-h-12 rounded-md px-3 py-3 font-semibold text-slate-800 transition-colors hover:bg-slate-100"
                 onClick={() => setOpen(false)}
               >
                 {label}

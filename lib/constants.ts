@@ -6,7 +6,8 @@ function normalizeSiteUrl(value: string | undefined): string {
 
   try {
     const url = new URL(value);
-    return url.origin;
+    const pathname = url.pathname.replace(/\/$/, "");
+    return `${url.origin}${pathname}`;
   } catch {
     return fallback;
   }

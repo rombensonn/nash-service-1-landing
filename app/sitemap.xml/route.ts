@@ -1,5 +1,7 @@
 import { SITE_URL } from "@/lib/constants";
 
+export const dynamic = "force-static";
+
 export function GET() {
   const urls = ["", "/privacy", "/consent", "/cookies"];
   const body = `<?xml version="1.0" encoding="UTF-8"?>
