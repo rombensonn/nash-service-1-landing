@@ -1,0 +1,131 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum ServiceType {
+  TIRE
+  AUTO_SERVICE
+  DIAGNOSTICS
+  OIL_CHANGE
+  BRAKES
+  WHEELS
+  BODY_REPAIR
+  OTHER
+}
+
+enum CookiesConsent {
+  NECESSARY
+  ANALYTICS
+  ALL
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  BOOKED
+  DONE
+  CANCELLED
+  SPAM
+}
+
+enum NotificationStatus {
+  PENDING
+  SENT
+  FAILED
+  DISABLED
+}
+
+enum NotificationChannel {
+  EMAIL
+  CRM
+  TELEGRAM
+  ADMIN
+}
+
+model Lead {
+  id                         String               @id @default(uuid()) @db.Uuid
+  createdAt                  DateTime             @default(now())
+  updatedAt                  DateTime             @updatedAt
+  sourcePage                 String               @default("/")
+  sourceSection              String
+  serviceType                ServiceType
+  serviceSubtype             String?
+  name                       String?
+  phone                      String
+  normalizedPhone            String?
+  carMakeModel               String?
+  wheelSize                  String?
+  preferredDateTime          String?
+  comment                    String?
+  photoUrl                   String?
+  utmSource                  String?
+  utmMedium                  String?
+  utmCampaign                String?
+  utmContent                 String?
+  utmTerm                    String?
+  referrer                   String?
+  consentPersonalData        Boolean              @default(false)
+  consentPersonalDataVersion String
+  consentPersonalDataAt      DateTime?
+  privacyAccepted            Boolean              @default(false)
+  privacyVersion             String
+  privacyAcceptedAt          DateTime?
+  marketingConsent           Boolean              @default(false)
+  marketingConsentAt         DateTime?
+  cookiesConsent             CookiesConsent?
+  cookiePolicyVersion        String?
+  captchaVerified            Boolean              @default(false)
+  honeypotFilled             Boolean              @default(false)
+  ipAddressEncrypted         String?
+  userAgent                  String?
+  notificationStatus         NotificationStatus   @default(PENDING)
+  notificationAttempts       Int                  @default(0)
+  notificationErrorAt        DateTime?
+  lastNotificationChannel    NotificationChannel?
+  status                     LeadStatus           @default(NEW)
+  adminNote                  String?
+  events                     LeadEvent[]
+  notifications              LeadNotification[]
+
+  @@index([createdAt])
+  @@index([status])
+  @@index([serviceType])
+  @@index([sourceSection])
+  @@index([normalizedPhone])
+  @@index([notificationStatus])
+}
+
+model LeadEvent {
+  id        String   @id @default(uuid()) @db.Uuid
+  leadId    String   @db.Uuid
+  lead      Lead     @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  type      String
+  note      String?
+  actor     String?
+
+  @@index([leadId])
+  @@index([createdAt])
+}
+
+model LeadNotification {
+  id          String              @id @default(uuid()) @db.Uuid
+  leadId      String              @db.Uuid
+  lead        Lead                @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  createdAt   DateTime            @default(now())
+  updatedAt   DateTime            @updatedAt
+  channel     NotificationChannel
+  status      NotificationStatus  @default(PENDING)
+  attempts    Int                 @default(0)
+  lastErrorAt DateTime?
+  lastError   String?
+
+  @@index([leadId])
+  @@index([status])
+  @@index([channel])
+}
