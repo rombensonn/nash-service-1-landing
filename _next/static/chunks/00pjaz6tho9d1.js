@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,1983,t=>{"use strict";var o=t.i(45215);t.s(["CookieSettingsButton",0,function(){return(0,o.jsx)("button",{type:"button",className:"button-ghost",onClick:()=>window.dispatchEvent(new Event("ns1-cookie-settings")),children:"Настроить cookies"})}])}]);
